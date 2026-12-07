@@ -1,0 +1,33 @@
+{
+  "name": "webpod-examples",
+  "version": "0.0.0",
+  "private": true,
+  "description": "webpod's example apps (mini-ide, agent-sandbox) and webpod.top, the mini IDE demo on a Cloudflare Worker",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webpodjs/webpod-examples.git"
+  },
+  "license": "Apache-2.0",
+  "workspaces": [
+    "mini-ide",
+    "agent-sandbox"
+  ],
+  "scripts": {
+    "fetch": "sh scripts/fetch.sh",
+    "build": "sh site/build.sh",
+    "deploy": "sh site/deploy.sh",
+    "dev": "wrangler dev",
+    "test": "node --test site/test/*.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
+  },
+  "cloudflare": {
+    "bindings": {
+      "BUCKET": {
+        "description": "The demo's node image with its boot snapshot (and any file over 25 MiB), keyed by URL path: `npm run deploy` uploads them."
+      }
+    }
+  }
+}

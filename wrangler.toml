@@ -1,0 +1,26 @@
+# webpod.top: the mini IDE demo (site/README.md). Static assets from site/dist/public (site/build.sh), the pod images
+# from the R2 bucket (site/deploy.sh uploads site/dist/r2).
+# The top level deploys to any account (workers.dev, the Deploy to Cloudflare button); env.production is
+# webpod.top's (CLOUDFLARE_ENV=production, or npm run deploy -- --env production). site/deploy.sh uploads to the
+# first bucket_name below: keep the two the same.
+name = "webpod-top"
+main = "site/src/worker.js"
+compatibility_date = "2026-08-01"
+
+# Answered before the Worker runs (and not counted as Worker requests), with the headers in
+# _headers. A path that is not a file falls through to the Worker, which serves it from R2.
+[assets]
+directory = "site/dist/public"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "webpod-demo"
+
+[env.production]
+name = "webpod-top"
+workers_dev = false
+routes = [{ pattern = "webpod.top", custom_domain = true }]
+
+[[env.production.r2_buckets]]
+binding = "BUCKET"
+bucket_name = "webpod-demo"

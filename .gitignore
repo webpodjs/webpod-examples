@@ -1,0 +1,9 @@
+node_modules/
+dist/
+# the vite plugin's execution and preview origins of a build
+dist-exec/
+dist-preview/
+.wrangler/
+# scripts/fetch.sh: a release's engine, images, host-exec and npm's tree
+.webpod/
+.DS_Store
