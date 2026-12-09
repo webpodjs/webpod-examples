@@ -1,13 +1,14 @@
-# webpod.top
+# The mini IDE demo
 
-The public demo: `mini-ide` (editor, terminal and live preview on a node pod) on a
-Cloudflare Worker. Workers static assets serve the page, without running the Worker; an R2 bucket
-serves the pod image, through the Worker. Every response has the cross-origin isolation headers.
+Formerly webpod.top, which is now WebCode (webpodjs/webcode): this Worker no longer has that domain. The demo:
+`mini-ide` (editor, terminal and live preview on a node pod) on a Cloudflare Worker. Workers static assets serve the
+page, without running the Worker; an R2 bucket serves the pod image, through the Worker. Every response has the
+cross-origin isolation headers.
 
 From 0.2.0 the demo opens in the fast mode (`node-fast`, `hostExec`: node and npm as host processes,
 webpod's `docs/host-exec.md`), whose pods run in the shared execution origin `https://webpodexec.top/webpod/v<version>/`
 ([webpodjs/webpod-exec](https://github.com/webpodjs/webpod-exec)): the engine, the Workers, host-exec, npm's tree and the `node-fast` image come from
-there. `?mode=guest` is the regular mode, in webpod.top's own page with the files below.
+there. `?mode=guest` is the regular mode, in the demo's own page with the files below.
 
 | What | Where | Why |
 |---|---|---|
@@ -49,7 +50,7 @@ boot snapshot, so `build.sh` checks that the images' boot snapshots are bound to
 node-fast's is the one webpodexec.top serves for the version (its `boot/boot.json`), and with
 `WEBPOD_RELEASE_JSON=<images.json>` that both are the release's. `node-fast` itself is not deployed here.
 
-**Deploy order**: webpodexec.top's `v<version>` first (webpodjs/webpod-exec), then webpod.top; `build.sh` refuses
+**Deploy order**: webpodexec.top's `v<version>` first (webpodjs/webpod-exec), then the demo; `build.sh` refuses
 to build while webpodexec.top does not serve the version.
 
 ## Deploy
@@ -59,13 +60,13 @@ to build while webpodexec.top does not serve the version.
 ```sh
 npx wrangler login                          # or CLOUDFLARE_API_TOKEN
 npx wrangler r2 bucket create webpod-demo   # once
-CLOUDFLARE_ENV=production npm run deploy    # site/deploy.sh: site/dist/r2, then wrangler deploy (custom domain webpod.top)
+CLOUDFLARE_ENV=production npm run deploy    # site/deploy.sh: site/dist/r2, then wrangler deploy (workers.dev)
 ```
 
 `site/deploy.sh` uploads every object in `site/dist/r2` unless the version's are there already (its node image's
 `boot/boot.json`, uploaded last), then deploys the Worker with `site/dist/public` as its static assets
-(`wrangler.toml`; `[env.production]`: route `webpod.top` as a custom domain, which needs the zone in the same
-account; bucket `webpod-demo`). `wrangler r2 object put` takes files up to 300 MiB, enough for `root.erofs`.
+(`wrangler.toml`; `[env.production]`: workers.dev, bucket `webpod-demo`; no route: webpod.top is WebCode's).
+`wrangler r2 object put` takes files up to 300 MiB, enough for `root.erofs`.
 `wrangler.toml`'s top level deploys anywhere (workers.dev): the Deploy to Cloudflare button.
 
 ### Cloudflare Workers Builds
@@ -78,7 +79,7 @@ The repository deploys itself on Cloudflare (Workers & Pages, the Worker, Settin
 | Build command | `npm run build` |
 | Deploy command | `npm run deploy` |
 | Root directory | `/` |
-| Build variables | `CLOUDFLARE_ENV=production` (webpod.top's; not for a deploy of your own) |
+| Build variables | `CLOUDFLARE_ENV=production` (the account's deploy; not for a deploy of your own) |
 | Production branch | `main` |
 
 The build's API token must be able to write to R2 (Workers R2 Storage: Edit). A new version of the demo is a commit

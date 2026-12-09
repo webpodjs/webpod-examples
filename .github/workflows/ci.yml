@@ -18,7 +18,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm test
       - run: sh -n site/build.sh && sh -n site/deploy.sh && sh -n scripts/fetch.sh
-      # webpod.top as Workers Builds builds it (the installed version's release, webpodexec.top serving it), and the
+      # The demo as Workers Builds builds it (the installed version's release, webpodexec.top serving it), and the
       # Worker's bundle.
       - run: npm run build
       - run: npx wrangler deploy --dry-run --env production
