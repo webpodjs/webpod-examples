@@ -1,13 +1,13 @@
 # webpod-examples
 
-Example apps of [webpod](https://github.com/webpodjs/webpod), on its npm packages, and webpod.top, the public demo.
+Example apps of [webpod](https://github.com/webpodjs/webpod), on its npm packages, and the mini IDE demo's site.
 Paths in these documents that are not in this repository (`docs/`, `packages/`, `crates/`, ...) are webpod's.
 
 | Directory | What |
 |---|---|
 | [`mini-ide/`](mini-ide/README.md) | Editor, terminal and live preview of a Node project in a pod (`@webpodjs/react`, host processes) |
 | [`agent-sandbox/`](agent-sandbox/README.md) | A code execution sandbox for AI agents: runs, files, timeouts, a network allowlist |
-| [`site/`](site/README.md) | [webpod.top](https://webpod.top): the mini IDE on a Cloudflare Worker (static assets + R2) |
+| [`site/`](site/README.md) | the mini IDE demo on a Cloudflare Worker (static assets + R2), on workers.dev; [webpod.top](https://webpod.top) is now WebCode |
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/webpodjs/webpod-examples)
 

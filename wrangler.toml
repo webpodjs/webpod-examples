@@ -1,7 +1,8 @@
-# webpod.top: the mini IDE demo (site/README.md). Static assets from site/dist/public (site/build.sh), the pod images
-# from the R2 bucket (site/deploy.sh uploads site/dist/r2).
-# The top level deploys to any account (workers.dev, the Deploy to Cloudflare button); env.production is
-# webpod.top's (CLOUDFLARE_ENV=production, or npm run deploy -- --env production). site/deploy.sh uploads to the
+# The mini IDE demo (site/README.md). Static assets from site/dist/public (site/build.sh), the pod images from the R2
+# bucket (site/deploy.sh uploads site/dist/r2).
+# The top level deploys to any account (workers.dev, the Deploy to Cloudflare button); env.production is the account's
+# own deploy (CLOUDFLARE_ENV=production, or npm run deploy -- --env production), on workers.dev: webpod.top is now
+# WebCode's (webpodjs/webcode), and this Worker must not take its Custom Domain back. site/deploy.sh uploads to the
 # first bucket_name below: keep the two the same.
 name = "webpod-top"
 main = "site/src/worker.js"
@@ -18,8 +19,7 @@ bucket_name = "webpod-demo"
 
 [env.production]
 name = "webpod-top"
-workers_dev = false
-routes = [{ pattern = "webpod.top", custom_domain = true }]
+workers_dev = true
 
 [[env.production.r2_buckets]]
 binding = "BUCKET"
