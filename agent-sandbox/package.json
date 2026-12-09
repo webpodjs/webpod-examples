@@ -11,12 +11,12 @@
     "fetch": "sh ../scripts/fetch.sh"
   },
   "dependencies": {
-    "@webpodjs/sdk": "0.4.1"
+    "@webpodjs/sdk": "0.4.2"
   },
   "devDependencies": {
-    "@webpodjs/fs-worker": "0.4.1",
-    "@webpodjs/net-worker": "0.4.1",
-    "@webpodjs/vite-plugin": "0.4.1",
+    "@webpodjs/fs-worker": "0.4.2",
+    "@webpodjs/net-worker": "0.4.2",
+    "@webpodjs/vite-plugin": "0.4.2",
     "vite": "^8.4.0"
   }
 }

@@ -11,17 +11,17 @@
     "fetch": "sh ../scripts/fetch.sh"
   },
   "dependencies": {
-    "@webpodjs/react": "0.4.1",
-    "@webpodjs/sdk": "0.4.1",
+    "@webpodjs/react": "0.4.2",
+    "@webpodjs/sdk": "0.4.2",
     "@xterm/xterm": "^6.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.0.0",
-    "@webpodjs/fs-worker": "0.4.1",
-    "@webpodjs/net-worker": "0.4.1",
-    "@webpodjs/vite-plugin": "0.4.1",
+    "@webpodjs/fs-worker": "0.4.2",
+    "@webpodjs/net-worker": "0.4.2",
+    "@webpodjs/vite-plugin": "0.4.2",
     "vite": "^8.4.0"
   }
 }
