@@ -12,7 +12,8 @@
 # Usage: site/build.sh [<engine dist> <node image dir> <node-fast image dir> <version>]   (npm run build)
 #   Without arguments: the release of the installed @webpodjs/sdk's version, which scripts/fetch.sh downloads
 #   into .webpod/ (the SDK names its execution origin by its version: the engine and images must be that release's).
-#   WEBPOD_EXEC_URL: another execution origin than https://webpodexec.top/webpod/v<version>/ (a local check).
+#   WEBPOD_EXEC_URL: another execution origin than https://webpodexec.top/ (where its dist-exec/ is hosted: the version's
+#   files under webpod/v<version>/; a local check).
 #   WEBPOD_RELEASE_JSON: an index of the images (webpod-images' images.json, or a release.json up to 0.3.2), checked
 #   against the images too.
 set -eu
@@ -32,7 +33,8 @@ fast=$(cd "${3:?$usage}" && pwd)
 version=${4:?$usage}
 version=${version#v}
 [ "$version" = "$sdk" ] || echo "warning: the installed @webpodjs/sdk is $sdk, not $version: its pods boot in its own version's execution origin" >&2
-exec_url=${WEBPOD_EXEC_URL:-https://webpodexec.top/webpod/v$version/}
+exec_root=${WEBPOD_EXEC_URL:-https://webpodexec.top/}
+exec_url=${exec_root}webpod/v$version/
 [ -f "$engine/engine-manifest.json" ] || { echo "no engine-manifest.json in $engine" >&2; exit 1; }
 for d in "$image" "$fast"; do
   [ -f "$d/root.erofs.wpim" ] || { echo "no root.erofs.wpim in $d" >&2; exit 1; }
@@ -78,7 +80,7 @@ ln -s "$fast" "$images/node-fast"
 # The images are not copied (the plugin's copy.images): node goes to R2 below, node-fast is the
 # execution origin's. The plugin's dist-exec/ (WEBPOD_EXEC_OUT) is not deployed.
 (cd "$repo/mini-ide" &&
-  WEBPOD_ENGINE=$engine WEBPOD_IMAGES=$images WEBPOD_PATH="webpod/v$version" WEBPOD_EXEC_URL=$exec_url WEBPOD_EXEC_OUT=$execout \
+  WEBPOD_ENGINE=$engine WEBPOD_IMAGES=$images WEBPOD_EXEC_URL=$exec_root WEBPOD_EXEC_OUT=$execout \
     npx vite build --outDir "$out/public" --emptyOutDir)
 
 # host-exec is the execution origin's (the fast mode's host processes run there), not webpod.top's.

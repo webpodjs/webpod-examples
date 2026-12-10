@@ -18,9 +18,8 @@ there. `?mode=guest` is the regular mode, in the demo's own page with the files 
 | `webpod/v<version>/images/node/` (`root.erofs`, `.wpim`, `.wpz`, `boot/`) | R2 `webpod-demo`, key = URL path | the regular mode's image; the FS Worker reads it with Range requests; `root.erofs` is 175 MB; cached for a year |
 | any other file over 25 MiB | R2 | the static assets limit (`build.sh` moves it there) |
 
-The webpod assets live under `webpod/v<version>/` (the Vite plugin's `path`, `WEBPOD_PATH` in
-`mini-ide/vite.config.js`), so a new engine or image gets new URLs and the year-long cache
-is safe. Deploy them as a whole with a new version: a boot snapshot only resumes on the engine
+The webpod assets live under `webpod/v<version>/` (the Vite plugin's layout from 0.5, webpodexec.top's), so a new
+engine or image gets new URLs and the year-long cache is safe. Deploy them as a whole with a new version: a boot snapshot only resumes on the engine
 it was made with.
 
 Static assets are answered before the Worker runs, so they cost no Worker request; their headers
