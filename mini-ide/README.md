@@ -28,16 +28,17 @@ cd mini-ide && npx vite        # http://localhost:5173
 (webpodjs/webpod's and webpodjs/webpod-images'). Other builds (webpod's own checkout): `WEBPOD_ENGINE` an engine
 dist, `WEBPOD_IMAGES` a directory holding the `node` and `node-fast` images as `node/` and `node-fast/`
 (webpod-images' `build.sh` output), `WEBPOD_NPM_TREE` a `webpod-npm-tree-<version>.bin` (without one, npm does not
-run on the host), `WEBPOD_HOST_EXEC` `@webpodjs/host-exec`'s dist. The boot snapshots bring a new pod up in a few
-seconds instead of 15 to 20.
+run on the host), `WEBPOD_HOST_EXEC` `@webpodjs/host-exec`'s dist. The boot snapshots bring a pod up in a few
+seconds instead of 15 to 20, a new one and (from 0.5) a reload of an existing one too.
 
 Under `vite dev` and `vite preview` the fast mode's pod runs in the plugin's execution origin
 (`http://127.0.0.1:5175`, another site than the IDE on `localhost:5173`), and previews run on an
 origin of their own (`http://localhost:5174`), so neither the project's pages nor the code `npm
 install` brings can reach the IDE's storage or pods. A build (`vite build`) boots the fast mode in
-`WEBPOD_EXEC_URL`, by default the SDK's own execution origin (`https://webpodexec.top/webpod/v<SDK
-version>/`, webpodjs/webpod-exec), which serves the engine, the Workers, host-exec, npm's tree and
-the images; the `dist-exec/` it also writes is a copy of that site (with `WEBPOD_EXEC_HOSTS`, the IDE's
+`WEBPOD_EXEC_URL`, where an execution origin's `dist-exec/` is hosted, by default the SDK's own execution origin
+(`https://webpodexec.top/`, webpodjs/webpod-exec: its frame is `webpod/v<SDK version>/sdk/exec-frame.html` there),
+which serves the engine, the Workers, host-exec, npm's tree and the images of that version; the `dist-exec/` it also
+writes is a copy of that site (with `WEBPOD_EXEC_HOSTS`, the IDE's
 origins), for a local check. Previews: `WEBPOD_PREVIEW_URL` and `WEBPOD_PREVIEW_HOSTS` (where
 `dist-preview/` is hosted, and the IDE's origins), or the SDK's default (`Pod.defaultPreviewRelay`).
 `WEBPOD_COPY_IMAGES=1` copies the images into the build (webpod's `docs/deploy.md` for hosting).

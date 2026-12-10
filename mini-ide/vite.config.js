@@ -19,7 +19,8 @@ export default defineConfig(({ command }) => ({
       engine: process.env.WEBPOD_ENGINE ?? fetched + "engine",
       // node: the guest mode (?mode=guest); node-fast: the fast mode, node and npm as host processes.
       images: { node: images + "/node", "node-fast": images + "/node-fast" },
-      // WEBPOD_PATH: URL path of the webpod assets (default "webpod"), e.g. versioned for long caching.
+      // WEBPOD_PATH: URL path of the webpod assets (default "webpod": the plugin puts them under webpod/v<SDK version>/,
+      // webpodexec.top's layout, so they can be cached for long).
       path: process.env.WEBPOD_PATH,
       // Images are large: host them next to the app rather than in every build.
       copy: { images: process.env.WEBPOD_COPY_IMAGES === "1" },
@@ -28,9 +29,10 @@ export default defineConfig(({ command }) => ({
       hostExec: { ...(existsSync(tree) ? { tree } : {}), ...(existsSync(hostDir) ? { dir: hostDir } : {}) },
       // The fast mode's pods run in an execution origin, apart from the IDE (docs/host-exec.md,
       // "Security"). vite dev and vite preview: port + 2 of the other loopback name. A build:
-      // WEBPOD_EXEC_URL, by default the SDK's own (Pod.defaultExecutionOrigin: webpodexec.top's
-      // directory for this SDK version), which serves the engine, Workers, host-exec, npm's tree and the
-      // images; the dist-exec/ the build writes then needs no host. WEBPOD_EXEC_HOSTS: the IDE's origins
+      // WEBPOD_EXEC_URL, where an execution origin's dist-exec/ is hosted (its frame is
+      // <url>webpod/v<SDK version>/sdk/exec-frame.html), by default the SDK's own (Pod.defaultExecutionOrigin:
+      // https://webpodexec.top/), which serves the engine, Workers, host-exec, npm's tree and the images for this
+      // SDK version; the dist-exec/ the build writes then needs no host. WEBPOD_EXEC_HOSTS: the IDE's origins
       // for that dist-exec/ (comma-separated), for a local copy of the execution origin.
       // WEBPOD_EXEC_ORIGIN=0: host processes in the IDE's page instead (local checks only: Playwright's
       // WebKit gives a cross-site frame 100 MB, too little for npm install).
@@ -38,7 +40,7 @@ export default defineConfig(({ command }) => ({
         process.env.WEBPOD_EXEC_ORIGIN === "0"
           ? false
           : command === "build"
-          ? { url: process.env.WEBPOD_EXEC_URL ?? new URL("../", DEFAULT_EXECUTION_ORIGIN).href, hosts: process.env.WEBPOD_EXEC_HOSTS?.split(",") ?? ["https://webpod.top"], outDir: process.env.WEBPOD_EXEC_OUT }
+          ? { url: process.env.WEBPOD_EXEC_URL ?? new URL("/", DEFAULT_EXECUTION_ORIGIN).href, hosts: process.env.WEBPOD_EXEC_HOSTS?.split(",") ?? ["https://webpod.top"], outDir: process.env.WEBPOD_EXEC_OUT }
           : true,
       // The preview runs the project's own code: on an origin of its own, apart from the IDE's
       // storage and pods (docs/deploy.md, "Previews and isolation"). vite dev and vite preview: the
