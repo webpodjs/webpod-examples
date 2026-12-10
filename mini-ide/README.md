@@ -28,8 +28,8 @@ cd mini-ide && npx vite        # http://localhost:5173
 (webpodjs/webpod's and webpodjs/webpod-images'). Other builds (webpod's own checkout): `WEBPOD_ENGINE` an engine
 dist, `WEBPOD_IMAGES` a directory holding the `node` and `node-fast` images as `node/` and `node-fast/`
 (webpod-images' `build.sh` output), `WEBPOD_NPM_TREE` a `webpod-npm-tree-<version>.bin` (without one, npm does not
-run on the host), `WEBPOD_HOST_EXEC` `@webpodjs/host-exec`'s dist. The boot snapshots bring a new pod up in a few
-seconds instead of 15 to 20.
+run on the host), `WEBPOD_HOST_EXEC` `@webpodjs/host-exec`'s dist. The boot snapshots bring a pod up in a few
+seconds instead of 15 to 20, a new one and (from 0.5) a reload of an existing one too.
 
 Under `vite dev` and `vite preview` the fast mode's pod runs in the plugin's execution origin
 (`http://127.0.0.1:5175`, another site than the IDE on `localhost:5173`), and previews run on an
