@@ -15,6 +15,10 @@ const sandbox = await createSandbox({
   relay: tcp.length ? (devRelay ?? undefined) : undefined,
   // The guest console (hvc0), for debugging from the browser console.
   onConsole: (b) => (window.__console = (window.__console ?? "") + dec.decode(b, { stream: true })),
+}).catch((e) => {
+  // (NOT_ISOLATED: the page is not cross-origin isolated; the message says what would isolate it)
+  $("status").textContent = `Boot failed: ${e.message}`;
+  throw e;
 });
 window.sandbox = sandbox; // the same API from the console: await sandbox.run({ code: "console.log(1)" })
 $("status").textContent = `Pod ready after ${((performance.now() - t0) / 1000).toFixed(1)} s; allowed: ${[...allow, ...tcp].join(", ") || "nothing"} (reload with ?tcp=host:port to change TCP)`;
