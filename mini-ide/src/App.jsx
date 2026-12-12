@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { bootPod, preview } from "virtual:webpod";
 import { PodFileTree, PodPreview, PodProvider, PodTerminal, usePod, useProcess } from "@webpodjs/react";
+import { isolationStatus, openIsolated } from "@webpodjs/sdk";
 import { FAST_ROOT, ROOT, fastFiles, files } from "./template.js";
 
 // The fast mode (default): node, npm and npx run as host processes, in the browser's own JavaScript
@@ -35,6 +36,22 @@ async function boot() {
     }
   }
   return pod;
+}
+
+// Why the pod did not boot. Without cross-origin isolation (NOT_ISOLATED) the message says what would isolate the
+// page; a page embedded in one that is not isolated gets a window of its own instead.
+function BootError({ error }) {
+  const embedded = error.code === "NOT_ISOLATED" && isolationStatus().embedded;
+  return (
+    <div className="empty">
+      Boot failed: {error.message}
+      {embedded && (
+        <p>
+          <button onClick={() => openIsolated()}>Open the IDE in a new window</button>
+        </p>
+      )}
+    </div>
+  );
 }
 
 // The mode, host mode's status and what ran in the guest instead (fallback events).
@@ -196,7 +213,7 @@ export function App() {
       boot={boot}
       preview={preview}
       fallback={<div className="empty">Booting the pod (about 15 s on a cold start)…</div>}
-      error={(e) => <div className="empty">Boot failed: {e.message}</div>}
+      error={(e) => <BootError error={e} />}
     >
       <Ide />
     </PodProvider>
